@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RugPulse AI — Birdeye Live Radar</title>
+  <meta name="description" content="A live Solana token radar powered by Birdeye Data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-main glass">
+        <div class="kicker"><span></span> Birdeye Data Sprint Build</div>
+        <h1>RugPulse<span>AI</span></h1>
+        <p>Live Solana market intelligence compressed into one trader decision: momentum, liquidity, and rug-risk signals.</p>
+        <div class="actions">
+          <button id="refreshBtn" class="primary">Refresh live radar</button>
+          <a class="secondary" href="/.netlify/functions/health" target="_blank" rel="noreferrer">API health</a>
+          <a class="secondary" href="/.netlify/functions/radar" target="_blank" rel="noreferrer">Raw JSON</a>
+        </div>
+      </div>
+      <aside class="signal glass">
+        <div class="orb"></div>
+        <div class="signal-card">
+          <small id="modeLabel">CONNECTING</small>
+          <strong id="topScore">--</strong>
+          <span>Top Pulse Score</span>
+        </div>
+        <div class="mini-stats">
+          <div><b id="tokenCount">0</b><span>Tokens scanned</span></div>
+          <div><b id="apiCalls">0</b><span>Birdeye calls</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="toolbar glass">
+      <label class="search"><span>⌕</span><input id="search" placeholder="Search symbol, name, or address" /></label>
+      <div class="tabs">
+        <button data-filter="ALL" class="active">All</button>
+        <button data-filter="WATCH">Watch</button>
+        <button data-filter="SPECULATIVE">Speculative</button>
+        <button data-filter="DANGER">Danger</button>
+      </div>
+    </section>
+
+    <section id="status" class="status glass loading"><span></span><div><b>Starting live scan…</b><p>Calling Netlify Functions, then Birdeye server-side.</p></div></section>
+
+    <section id="cards" class="cards"></section>
+
+    <section class="explainer glass">
+      <div>
+        <h2>Built for fast onchain decisions</h2>
+        <p>RugPulse AI is not a static mockup. The browser calls Netlify Functions, and the server calls Birdeye with the protected API key.</p>
+      </div>
+      <div class="steps">
+        <span>01 / token discovery</span>
+        <span>02 / price + security enrichment</span>
+        <span>03 / signal scoring</span>
+        <span>04 / trader verdict</span>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

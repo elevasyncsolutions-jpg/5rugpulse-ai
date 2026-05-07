@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "build": "node -e \"console.log('RugPulse static build ready')\""
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
